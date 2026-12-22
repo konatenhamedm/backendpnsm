@@ -1,0 +1,12 @@
+<?php
+
+namespace App\Guichet\Application\DTO;
+
+use Symfony\Component\Validator\Constraints as Assert;
+
+final readonly class QualifierDemandeRequest
+{
+    public function __construct(#[Assert\NotBlank] public string $qualification = '')
+    {
+    }
+}

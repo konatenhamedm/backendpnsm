@@ -1,0 +1,114 @@
+controllers_shared:
+    resource: ../src/Shared/UI/Controller/
+    type: attribute
+    prefix: /api/v1
+
+controllers_security:
+    resource: ../src/Security/UI/Controller/
+    type: attribute
+    prefix: /api/v1
+
+controllers_organisation:
+    resource: ../src/Organisation/UI/Controller/
+    type: attribute
+    prefix: /api/v1
+
+controllers_parametrage:
+    resource: ../src/Parametrage/UI/Controller/
+    type: attribute
+    prefix: /api/v1
+
+controllers_fichier:
+    resource: ../src/Fichier/UI/Controller/
+    type: attribute
+    prefix: /api/v1
+
+controllers_courrier:
+    resource: ../src/Courrier/UI/Controller/
+    type: attribute
+    prefix: /api/v1
+
+controllers_notification:
+    resource: ../src/Notification/UI/Controller/
+    type: attribute
+    prefix: /api/v1
+
+controllers_planification:
+    resource: ../src/Planification/UI/Controller/
+    type: attribute
+    prefix: /api/v1
+
+controllers_mission:
+    resource: ../src/Mission/UI/Controller/
+    type: attribute
+    prefix: /api/v1
+
+controllers_presence:
+    resource: ../src/Presence/UI/Controller/
+    type: attribute
+    prefix: /api/v1
+
+controllers_reunion:
+    resource: ../src/Reunion/UI/Controller/
+    type: attribute
+    prefix: /api/v1
+
+controllers_rapport:
+    resource: ../src/Rapport/UI/Controller/
+    type: attribute
+    prefix: /api/v1
+
+controllers_projet:
+    resource: ../src/Projet/UI/Controller/
+    type: attribute
+    prefix: /api/v1
+
+controllers_annuaire:
+    resource: ../src/Annuaire/UI/Controller/
+    type: attribute
+    prefix: /api/v1
+
+controllers_personnel:
+    resource: ../src/Personnel/UI/Controller/
+    type: attribute
+    prefix: /api/v1
+
+controllers_sauvegarde:
+    resource: ../src/Sauvegarde/UI/Controller/
+    type: attribute
+    prefix: /api/v1
+
+controllers_assistance:
+    resource: ../src/Assistance/UI/Controller/
+    type: attribute
+    prefix: /api/v1
+
+controllers_document:
+    resource: ../src/Document/UI/Controller/
+    type: attribute
+    prefix: /api/v1
+
+controllers_archive:
+    resource: ../src/Archive/UI/Controller/
+    type: attribute
+    prefix: /api/v1
+
+controllers_accueil:
+    resource: ../src/Accueil/UI/Controller/
+    type: attribute
+    prefix: /api/v1
+
+controllers_guichet:
+    resource: ../src/Guichet/UI/Controller/
+    type: attribute
+    prefix: /api/v1
+
+controllers_pilotage:
+    resource: ../src/Pilotage/UI/Controller/
+    type: attribute
+    prefix: /api/v1
+
+controllers_edition:
+    resource: ../src/Edition/UI/Controller/
+    type: attribute
+    prefix: /api/v1

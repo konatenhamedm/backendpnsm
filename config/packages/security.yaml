@@ -1,0 +1,41 @@
+security:
+    password_hashers:
+        Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface: 'auto'
+
+    providers:
+        app_user_provider:
+            entity:
+                class: App\Security\Domain\Entity\Utilisateur
+                property: email
+
+    firewalls:
+        dev:
+            pattern: ^/(_profiler|_wdt)/
+            security: false
+
+        public:
+            pattern: ^/(api/(v1/(auth/(login|verifier-code|mot-de-passe-oublie|reinitialiser-mot-de-passe)|public/)|doc)|$)
+            stateless: true
+            security: false
+
+        api:
+            pattern: ^/api
+            stateless: true
+            provider: app_user_provider
+            user_checker: App\Security\Infrastructure\Security\UserChecker
+            custom_authenticators:
+                - App\Security\Infrastructure\Security\JwtAuthenticator
+            entry_point: App\Security\Infrastructure\Security\JwtAuthenticator
+
+    access_control:
+        - { path: ^/api/(v1/(auth/(login|verifier-code|mot-de-passe-oublie|reinitialiser-mot-de-passe)|public/)|doc), roles: PUBLIC_ACCESS }
+        - { path: ^/api, roles: ROLE_USER }
+
+when@test:
+    security:
+        password_hashers:
+            Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface:
+                algorithm: auto
+                cost: 4
+                time_cost: 3
+                memory_cost: 10

@@ -1,0 +1,51 @@
+parameters:
+    jwt.secret: '%env(JWT_SECRET)%'
+    jwt.ttl: '%env(int:JWT_TTL)%'
+    backup_dir_defaut: '%kernel.project_dir%/var/backups'
+    log_niveau_defaut: warning
+
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+
+    # Tout circuit déclaré par un module est découvert par le moteur de circuits.
+    _instanceof:
+        App\Circuit\Domain\Model\CircuitDefinition:
+            tags: ['app.circuit']
+        App\Planification\Domain\Model\TacheAutomatique:
+            tags: ['app.tache']
+        App\Planification\Domain\Model\IndicateurBarometre:
+            tags: ['app.barometre']
+
+    # Chaque classe de src/ devient un service. Une interface n'ayant qu'une
+    # implémentation (ex. les repositories du Domain) est câblée automatiquement.
+    App\:
+        resource: '../src/'
+        exclude:
+            - '../src/Kernel.php'
+            - '../src/*/Domain/Entity/'
+            - '../src/*/Domain/Enum/'
+            - '../src/*/Domain/Trait/'
+            - '../src/*/Domain/Model/'
+            - '../src/*/Domain/Event/'
+            - '../src/*/Application/DTO/'
+            - '../src/*/Application/Message/ExecuterTache.php'
+
+    App\Notification\UI\Controller\MailerController:
+        arguments:
+            $mailerDsn: '%env(MAILER_DSN)%'
+
+    App\Assistance\Infrastructure\Llm\GeminiClient:
+        arguments:
+            $apiKey: '%env(GEMINI_API_KEY)%'
+            $modele: '%env(GEMINI_MODEL)%'
+
+    App\Assistance\Application\Port\ModeleLangage: '@App\Assistance\Infrastructure\Llm\GeminiClient'
+
+    # Journal technique : un fichier var/log/<environnement>.log, niveau réglable par LOG_LEVEL (debug, info, warning, error).
+    logger:
+        class: Symfony\Component\HttpKernel\Log\Logger
+        arguments:
+            $minLevel: '%env(default:log_niveau_defaut:LOG_LEVEL)%'
+            $output: '%kernel.logs_dir%/%kernel.environment%.log'
