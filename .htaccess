@@ -1,0 +1,8 @@
+# Filet de sécurité si le domaine pointe sur ce dossier au lieu de public/ :
+# tout est réécrit vers public/, et rien d'autre n'est servi directement (.env, var/, vendor/, src/).
+# Le mieux reste de faire pointer le domaine sur le dossier public/.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^$ public/ [L]
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
