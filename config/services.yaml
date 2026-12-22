@@ -49,3 +49,13 @@ services:
         arguments:
             $minLevel: '%env(default:log_niveau_defaut:LOG_LEVEL)%'
             $output: '%kernel.logs_dir%/%kernel.environment%.log'
+
+# Données de démonstration : hors de src/, chargées seulement en dev et en test (le bundle est une dépendance de développement).
+when@dev: &fixtures
+    services:
+        App\DataFixtures\:
+            resource: '../fixtures/'
+            autowire: true
+            autoconfigure: true
+
+when@test: *fixtures
